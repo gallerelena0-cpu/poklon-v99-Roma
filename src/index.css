@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=PT+Serif:wght@700&family=EB+Garamond:wght@600&family=Cormorant+Garamond:wght@400;500&display=swap');
+
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #ffffff;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+/* Минускульные («прыгающие») цифры для рейтинга 5,0 */
+.num-oldstyle {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-variant-numeric: oldstyle-nums;
+  font-feature-settings: 'onum' 1;
+}
+/* Тонкий, чуть вытянутый шрифт для «Гранитная Мастерская» */
+.font-elegant {
+  font-family: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
+  font-weight: 500;
+}
+/* Кнопки-плашки главного меню: подсветка и световой блик при наведении */
+.menu-btn {
+  position: relative;
+  overflow: hidden;
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.menu-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.menu-btn:hover,
+.menu-btn:focus-visible {
+  filter: brightness(1.15);
+  box-shadow: 0 0 16px rgba(201, 164, 92, 0.6);
+}
+.menu-btn:hover::after,
+.menu-btn:focus-visible::after {
+  animation: menu-shine 0.9s ease;
+}
+@keyframes menu-shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .menu-btn:hover::after,
+  .menu-btn:focus-visible::after {
+    animation: none;
+  }
+}
